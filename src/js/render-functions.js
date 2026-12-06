@@ -5,14 +5,14 @@ import 'izitoast/dist/css/iziToast.min.css';
 
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
-const lightbox = GLightbox({ selector: '.gallery-link' });
+const lightbox = GLightbox({ selector: '.gallery-link', loop: true });
 
 export function createGallery(images) {
   gallery.innerHTML = images
     .map(
       image => `
         <li class="gallery-item">
-          <a class="gallery-link" href="${image.largeImageURL}">
+          <a class="gallery-link" href="${image.largeImageURL}" data-description="${image.tags}">
             <img src="${image.webformatURL}" alt="${image.tags}" loading="lazy" />
           </a>
           <ul class="image-meta">

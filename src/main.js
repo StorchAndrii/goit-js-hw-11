@@ -7,7 +7,7 @@ import {
   showLoader,
 } from './js/render-functions.js';
 
-const form = document.querySelector('.search-form');
+const form = document.querySelector('.form');
 
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -16,14 +16,16 @@ form.addEventListener('submit', event => {
 
   clearGallery();
   showLoader();
+
   getImagesByQuery(query)
-    .then(({ data }) => {
+    .then(data => {
       if (data.hits.length === 0) {
         showError(
           'Sorry, there are no images matching your search query. Please try again!'
         );
         return;
       }
+
       createGallery(data.hits);
     })
     .catch(error => {
@@ -34,5 +36,6 @@ form.addEventListener('submit', event => {
       );
     })
     .finally(hideLoader);
+
   form.reset();
 });

@@ -1,3 +1,5 @@
+import axios from 'axios';
+
 const API_URL = 'https://pixabay.com/api/';
 
 export function getImagesByQuery(query) {
@@ -6,7 +8,7 @@ export function getImagesByQuery(query) {
     return Promise.reject(new Error('Set VITE_PIXABAY_API_KEY in .env.local'));
   }
 
-  return window.axios.get(API_URL, {
+  return axios.get(API_URL, {
     params: {
       key: apiKey,
       q: query,

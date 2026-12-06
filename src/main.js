@@ -19,7 +19,7 @@ form.addEventListener('submit', event => {
   showLoader();
 
   getImagesByQuery(query)
-    .then(({ data }) => {
+    .then(data => {
       if (data.hits.length === 0) {
         showError(
           'Sorry, there are no images matching your search query. Please try again!'
